@@ -9,10 +9,7 @@ headers = {
 
 
 def fetch_website_contents(url):
-    """
-    Return the title and contents of the website at the given url;
-    truncate to 2,000 characters as a sensible limit
-    """
+  
     response = requests.get(url, headers=headers)
     soup = BeautifulSoup(response.content, "html.parser")
     title = soup.title.string if soup.title else "No title found"
@@ -26,11 +23,7 @@ def fetch_website_contents(url):
 
 
 def fetch_website_links(url):
-    """
-    Return the links on the webiste at the given url
-    I realize this is inefficient as we're parsing twice! This is to keep the code in the lab simple.
-    Feel free to use a class and optimize it!
-    """
+
     response = requests.get(url, headers=headers)
     soup = BeautifulSoup(response.content, "html.parser")
     links = [link.get("href") for link in soup.find_all("a")]
